@@ -1,20 +1,39 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Calculadora</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+  <main class="calculator">
+    <section class="screen" aria-live="polite" aria-label="Resultado de la calculadora">
+      {{ display }}
+    </section>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
-  </div>
+    <section class="buttons" aria-label="Teclado de calculadora">
+      <ion-button color="medium" aria-label="Borrar todo" (click)="clear()">AC</ion-button>
+      <ion-button color="medium" aria-label="Cambiar signo" (click)="toggleSign()">+/-</ion-button>
+      <ion-button color="medium" aria-label="Porcentaje" (click)="percentage()">%</ion-button>
+      <ion-button color="warning" aria-label="Dividir" (click)="chooseOperator('/')">&divide;</ion-button>
+
+      <ion-button (click)="pressNumber('7')">7</ion-button>
+      <ion-button (click)="pressNumber('8')">8</ion-button>
+      <ion-button (click)="pressNumber('9')">9</ion-button>
+      <ion-button color="warning" aria-label="Multiplicar" (click)="chooseOperator('*')">&times;</ion-button>
+
+      <ion-button (click)="pressNumber('4')">4</ion-button>
+      <ion-button (click)="pressNumber('5')">5</ion-button>
+      <ion-button (click)="pressNumber('6')">6</ion-button>
+      <ion-button color="warning" aria-label="Restar" (click)="chooseOperator('-')">-</ion-button>
+
+      <ion-button (click)="pressNumber('1')">1</ion-button>
+      <ion-button (click)="pressNumber('2')">2</ion-button>
+      <ion-button (click)="pressNumber('3')">3</ion-button>
+      <ion-button color="warning" aria-label="Sumar" (click)="chooseOperator('+')">+</ion-button>
+
+      <ion-button class="zero-button" (click)="pressNumber('0')">0</ion-button>
+      <ion-button aria-label="Separador decimal" (click)="pressDecimal()">.</ion-button>
+      <ion-button color="success" aria-label="Calcular resultado" (click)="calculate()">=</ion-button>
+    </section>
+  </main>
 </ion-content>
